@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Role Drawer</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="top-logo" aria-hidden="true" title="Mafia logo">
+      <svg viewBox="0 0 64 64" width="48" height="48" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+        <g stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <!-- brim -->
+          <path d="M6 30c6-8 46-8 52 0" />
+          <!-- crown -->
+          <path d="M14 24c6-6 36-6 36 0" />
+          <!-- stylized mustache/face line -->
+          <path d="M20 36c4 6 20 6 28 0" />
+        </g>
+        <!-- minimal tie -->
+        <g fill="#ffffff">
+          <path d="M28 40 L24 52 L40 52 L36 40 Z" />
+        </g>
+      </svg>
+    </div>
+    <main>
+      <h1>Draw a Role</h1>
+      <div class="controls">
+        <label for="playerCount">Players:</label>
+        <select id="playerCount">
+          <option value="10" selected>10 players</option>
+          <option value="12">12 players</option>
+        </select>
+      </div>
+      <div class="card-wrap">
+        <div id="card" class="card" aria-label="Role card">
+          <div class="card__inner">
+            <div class="card__face card__front">Tap <span class="hint">Draw Role</span></div>
+            <div class="card__face card__back" id="role">Hidden</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button type="button" id="drawBtn" class="btn primary">Draw Role</button>
+        <button type="button" id="resetBtn" class="btn secondary">Reset</button>
+      </div>
+    </main>
+
+    <script src="script-fixed.js"></script>
+  </body>
+</html>
+

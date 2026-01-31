@@ -1,0 +1,93 @@
+:root{
+  --bg1: #2b2b2b;
+  --bg2: #1f1f1f;
+  --card: rgba(255,255,255,0.96);
+  --primary: #6a11cb;
+  --secondary: #2575fc;
+  --accent: #ffb347;
+}
+
+*{box-sizing:border-box;font-family:Inter, system-ui, Arial, sans-serif}
+html,body{height:100%;margin:0}
+body{
+  display:flex;align-items:center;justify-content:center;
+  background: #2b2b2b;
+  padding:24px;
+}
+
+/* Subtle repeating energy (lightning) icons overlay */
+body::before{
+  content: "";
+  position:fixed;inset:0;pointer-events:none;
+  /* make the SVG slightly stronger (higher fill-opacity) */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23ffffff' fill-opacity='0.12' d='M13 2L3 14h7l-1 8 10-12h-7z'/></svg>");
+  background-repeat: repeat;
+  background-size: 72px;
+  mix-blend-mode: overlay;
+  opacity: 0.24; /* base visibility */
+  will-change: background-position, opacity;
+  transform: translateZ(0);
+  animation: energy-move 14s linear infinite, energy-pulse 6s ease-in-out infinite;
+}
+
+@keyframes energy-move{
+  from{background-position:0 0}
+  to{background-position:200px 200px}
+}
+
+@keyframes energy-pulse{
+  0%,100%{opacity:0.18}
+  50%{opacity:0.36}
+}
+main{
+  width:100%;max-width:520px;padding:28px;border-radius:14px;
+  background: linear-gradient(180deg, var(--card), rgba(255,255,255,0.6));
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);text-align:center;
+}
+h1{margin:0 0 18px;color:#000}
+#role{
+  font-size:1.1rem;padding:18px;border-radius:10px;margin-bottom:16px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));
+  color:#2b1900;min-height:48px;display:flex;align-items:center;justify-content:center;
+}
+.buttons{display:flex;gap:12px;justify-content:center}
+.btn{border:0;padding:10px 18px;border-radius:10px;font-weight:600;cursor:pointer;transition:transform .12s ease, box-shadow .12s ease}
+.btn:active{transform:translateY(1px)}
+.btn.primary{
+  background: linear-gradient(90deg,#d35400,#ff4500);
+  color: #fff; box-shadow: 0 10px 26px rgba(187,71,0,0.28);
+}
+.btn.secondary{
+  background: linear-gradient(90deg,#6a11cb,#9b59ff);
+  color: #fff; box-shadow: 0 10px 26px rgba(110,40,200,0.24);
+}
+.btn.primary:hover{box-shadow:0 18px 40px rgba(187,71,0,0.36)}
+.btn.secondary:hover{box-shadow:0 16px 36px rgba(110,40,200,0.32)}
+
+/* Make the Draw Role button black */
+#drawBtn{background:#000;color:#fff;box-shadow:0 10px 26px rgba(0,0,0,0.36)}
+#drawBtn:hover{box-shadow:0 18px 40px rgba(0,0,0,0.48)}
+
+@media (prefers-reduced-motion: no-preference){
+  .btn{transition:transform .12s cubic-bezier(.2,.8,.2,1), box-shadow .12s ease}
+}
+/* Flipping card styles */
+.card-wrap{display:flex;justify-content:center;margin:12px 0 18px}
+.card{width:320px;height:160px;perspective:1200px}
+.card__inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.9,.3,1)}
+.card.is-flipped .card__inner{transform:rotateY(180deg)}
+.card__face{position:absolute;inset:0;border-radius:12px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;box-shadow:0 12px 30px rgba(16,24,40,0.08);font-weight:700}
+.card__front{background:linear-gradient(135deg,#ffffff,#fbfbff);color:#222;font-size:1.1rem}
+.card__front .hint{display:block;font-weight:600;font-size:.85rem;color:#444;margin-top:6px}
+.card__back{background:linear-gradient(90deg,#fff7e6,#fff3d6);color:#2b1900;transform:rotateY(180deg);font-size:1.15rem;padding:12px}
+
+/* Small screens */
+@media (max-width:420px){
+  .card{width:92vw;height:140px}
+}
+
+/* Top logo (mafia/godfather emblem) */
+.top-logo{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:48px;height:48px;display:flex;align-items:center;justify-content:center;z-index:60;pointer-events:none}
+.top-logo svg{width:100%;height:100%;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.6));opacity:0.95}
+.top-logo:hover svg{opacity:1}
+
